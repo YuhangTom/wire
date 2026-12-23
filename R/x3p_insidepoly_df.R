@@ -52,48 +52,47 @@ x3p_insidepoly_df <- function(x3p, mask_col = "#FF0000", concavity = 1.5, b = 10
     n_neighbor_val_miss <-
     value <-
     sd_not_miss <-
-    . <-
     n_discrete <-
     NULL
 
-  x3p <- x3p %>%
+  x3p <- x3p |>
     x3p_surface_polygon(colour = mask_col, concavity = concavity)
 
   ### Extract inner part as x3p based on mask
   x3p_inner <- x3p_extract(x3p, mask_vals = mask_col)
   if (b > 1) {
     # only need to average when the block size is greater than 1
-    x3p_inner <- x3p_inner %>% x3p_average(b = b, na.rm = TRUE)
+    x3p_inner <- x3p_inner |> x3p_average(b = b, na.rm = TRUE)
   }
 
-  resolution <- x3p_inner %>%
+  resolution <- x3p_inner |>
     x3p_get_scale()
 
-  x3p_inner_df <- x3p_inner %>%
-    x3p_to_df() %>%
+  x3p_inner_df <- x3p_inner |>
+    x3p_to_df() |>
     mutate(
       x = round(x / resolution),
       y = round(y / resolution)
     )
 
-  x3p_inner_raster <- t(x3p_inner$surface.matrix) %>%
+  x3p_inner_raster <- t(x3p_inner$surface.matrix) |>
     raster(
       xmx = x3p_inner$header.info$sizeX - 1,
       ymx = x3p_inner$header.info$sizeY - 1
     )
 
-  # x3p_inner_raster %>% as.data.frame(xy=TRUE) %>% ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
+  # x3p_inner_raster |> as.data.frame(xy=TRUE) |> ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
 
   # counts the number of non-missing values:
   n_neighbor_val_miss <- focal(is.na(x3p_inner_raster), w = matrix(1, ncol = 3, nrow = 3), fun = sum)
-  # n_neighbor_val_miss %>% as.data.frame(xy=TRUE) %>% ggplot(aes(x=x, y=y, fill=factor(layer))) + geom_tile()
+  # n_neighbor_val_miss |> as.data.frame(xy=TRUE) |> ggplot(aes(x=x, y=y, fill=factor(layer))) + geom_tile()
   # neighbors <- 9-n_neighbor_val_miss
   #  n_neighbor_val_mean <- focal(x3p_inner_raster, w=matrix(1, ncol=3, nrow=3), fun=sum, na.rm=TRUE)
   #  n_neighbor_val_mean <- n_neighbor_val_mean/neighbors
   #  n_neighbor_val_var <- focal((x3p_inner_raster-n_neighbor_val_mean)^2, w=matrix(1, ncol=3, nrow=3), fun=sum, na.rm=TRUE)
   # #neighbors[] <- pmax(0,neighbors[]-1)
   #  n_neighbor_val_sd <- sqrt(n_neighbor_val_var/9)
-  #  n_neighbor_val_sd %>% as.data.frame(xy=TRUE) %>% ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
+  #  n_neighbor_val_sd |> as.data.frame(xy=TRUE) |> ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
 
   # # lines above are faster - but we need to adjust the denominator :(
   if (ifplot) {
@@ -101,52 +100,52 @@ x3p_insidepoly_df <- function(x3p, mask_col = "#FF0000", concavity = 1.5, b = 10
   }
 
   layer <- NULL
-  n_neighbor_df <- n_neighbor_val_miss %>%
-    as.data.frame(xy = TRUE) %>%
-    rename(n_neighbor_val_miss = layer) %>%
+  n_neighbor_df <- n_neighbor_val_miss |>
+    as.data.frame(xy = TRUE) |>
+    rename(n_neighbor_val_miss = layer) |>
     mutate(x = round(x), y = round(y))
 
   if (ifplot) {
-    n_neighbor_sd_df <- n_neighbor_val_sd %>%
-      as.data.frame(xy = TRUE) %>%
-      rename(sd_not_miss = layer) %>%
+    n_neighbor_sd_df <- n_neighbor_val_sd |>
+      as.data.frame(xy = TRUE) |>
+      rename(sd_not_miss = layer) |>
       mutate(x = round(x), y = round(y))
   }
 
-  #  x3p_inner_raster_adj_df <- n_neighbor_df %>% left_join(n_neighbor_sd_df, by=c("x", "y"))
+  #  x3p_inner_raster_adj_df <- n_neighbor_df |> left_join(n_neighbor_sd_df, by=c("x", "y"))
 
   # ### Compute the adjacent (neighbor) cells with queen's case directions, including self
   # x3p_inner_raster_adj <- adjacent(x3p_inner_raster, cells = 1:ncell(x3p_inner_raster), directions = 8, pairs = TRUE, sorted = TRUE, include = TRUE)
   #
-  # x3p_inner_raster_adj_df <- x3p_inner_raster_adj %>%
-  #   as_tibble() %>%
+  # x3p_inner_raster_adj_df <- x3p_inner_raster_adj |>
+  #   as_tibble() |>
   #   mutate(
   #     neighbor_val = x3p_inner_raster[to]
-  #   ) %>%
+  #   ) |>
   #   group_by(
   #     from
-  #   ) %>%
+  #   ) |>
   #   summarise(
   #     ### Compute the number of missing cells in the neighbor
-  #     n_neighbor_val_miss = neighbor_val %>%
-  #       is.na() %>%
+  #     n_neighbor_val_miss = neighbor_val |>
+  #       is.na() |>
   #       sum(),
   #     ### Compute the sd of non-missing cells in the neighbor
   #     sd_not_miss = sd(neighbor_val, na.rm = TRUE)
   #   )
 
   if (ifplot) {
-    x3p_inner_df <- x3p_inner_df %>%
-      left_join(n_neighbor_df, by = c("x", "y")) %>%
-      left_join(n_neighbor_sd_df, by = c("x", "y")) %>%
+    x3p_inner_df <- x3p_inner_df |>
+      left_join(n_neighbor_df, by = c("x", "y")) |>
+      left_join(n_neighbor_sd_df, by = c("x", "y")) |>
       mutate(
         n_neighbor_val_miss = factor(n_neighbor_val_miss),
         x = x * resolution,
         y = y * resolution
       )
   } else {
-    x3p_inner_df <- x3p_inner_df %>%
-      left_join(n_neighbor_df, by = c("x", "y")) %>%
+    x3p_inner_df <- x3p_inner_df |>
+      left_join(n_neighbor_df, by = c("x", "y")) |>
       mutate(
         n_neighbor_val_miss = factor(n_neighbor_val_miss),
         x = x * resolution,
@@ -155,16 +154,16 @@ x3p_insidepoly_df <- function(x3p, mask_col = "#FF0000", concavity = 1.5, b = 10
   }
 
   if (ifplot) {
-    attr(x3p_inner_df, "x3p_plot") <- x3p_inner_df %>%
+    attr(x3p_inner_df, "x3p_plot") <- x3p_inner_df |>
       ggplot(aes(x = x, y = y, fill = value)) +
       geom_tile() +
       scale_fill_gradient2(midpoint = 0) +
       theme_bw()
 
-    attr(x3p_inner_df, "number_of_missing_immediate_neighbors_plot") <- x3p_inner_df %>%
-      mutate(n_neighbor_val_miss = as.numeric(as.character(n_neighbor_val_miss))) %>%
-      filter(!is.na(n_neighbor_val_miss)) %>%
-      mutate(n_neighbor_val_miss = factor(n_neighbor_val_miss)) %>%
+    attr(x3p_inner_df, "number_of_missing_immediate_neighbors_plot") <- x3p_inner_df |>
+      mutate(n_neighbor_val_miss = as.numeric(as.character(n_neighbor_val_miss))) |>
+      filter(!is.na(n_neighbor_val_miss)) |>
+      mutate(n_neighbor_val_miss = factor(n_neighbor_val_miss)) |>
       ggplot(aes(x = x, y = y, fill = n_neighbor_val_miss)) +
       geom_tile() +
       labs(fill = "number") +
@@ -174,18 +173,18 @@ x3p_insidepoly_df <- function(x3p, mask_col = "#FF0000", concavity = 1.5, b = 10
       ylab(expression(paste("y (", mu, "m)"))) +
       theme_bw()
 
-    attr(x3p_inner_df, "standard_deviation_of_non_missing_immediate_neighbors_plot") <- x3p_inner_df %>%
+    attr(x3p_inner_df, "standard_deviation_of_non_missing_immediate_neighbors_plot") <- x3p_inner_df |>
       ggplot(aes(x = x, y = y, fill = sd_not_miss)) +
       geom_tile() +
       labs(fill = "sd") +
       ggtitle("Standard deviation of non-missing immediate neighbors (including self)") +
       theme_bw()
 
-    attr(x3p_inner_df, "number_of_missing_immediate_neighbors_boxplot") <- x3p_inner_df %>%
+    attr(x3p_inner_df, "number_of_missing_immediate_neighbors_boxplot") <- x3p_inner_df |>
       mutate(
         n_discrete = ifelse(parse_number(as.character(n_neighbor_val_miss)) <= 4, as.character(n_neighbor_val_miss), "5 or more")
-      ) %>%
-      filter(!is.na(n_discrete)) %>%
+      ) |>
+      filter(!is.na(n_discrete)) |>
       ggplot(aes(x = n_discrete, y = sd_not_miss)) +
       geom_boxplot(fill = "grey80") +
       xlab("Number of missing immediate neighbors (including self)") +

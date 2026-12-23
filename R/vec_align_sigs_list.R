@@ -68,8 +68,8 @@ vec_align_sigs_list <- function(
   }
 
   if (ifplot) {
-    attr(aligned, "sig_align_plot") <- aligned$lands %>%
-      pivot_longer(sig1:sig2, names_to = legendname, names_prefix = "sig") %>%
+    attr(aligned, "sig_align_plot") <- aligned$lands |>
+      pivot_longer(sig1:sig2, names_to = legendname, names_prefix = "sig") |>
       ggplot(aes(x = x, y = value)) +
       geom_line(aes(colour = !!sym(legendname))) +
       theme_bw() +

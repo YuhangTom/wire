@@ -38,16 +38,16 @@ x3p_raw_sig_df <- function(x3p, ifplot = FALSE) {
     y <-
     NULL
 
-  x3p_df <- x3p %>%
+  x3p_df <- x3p |>
     x3p_to_df()
 
-  sig_df <- x3p_df %>%
-    group_by(x) %>%
-    summarise(sig = median(value, na.rm = TRUE)) %>%
+  sig_df <- x3p_df |>
+    group_by(x) |>
+    summarise(sig = median(value, na.rm = TRUE)) |>
     filter(!is.na(sig))
 
   if (ifplot) {
-    p_all <- x3p_df %>%
+    p_all <- x3p_df |>
       ggplot(aes(x = x, y = value)) +
       geom_line(aes(group = y), alpha = 0.1) +
       xlab(expression(paste("x (", mu, "m)"))) +

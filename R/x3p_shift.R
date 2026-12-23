@@ -56,15 +56,15 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
 
   ggplot_attrs <- NA
 
-  x3p_df <- x3p %>%
+  x3p_df <- x3p |>
     x3p_to_df()
 
   scale <- x3p_get_scale(x3p)
   ### reverse column id for surface matrix with more than 1 observed value
   yidx <- rev(which(colSums(!is.na(x3p$surface.matrix)) >= 2))
   ### all possible y
-  y_sort <- x3p_df$y %>%
-    unique() %>%
+  y_sort <- x3p_df$y |>
+    unique() |>
     sort()
   y_sort <- y_sort[rev(yidx)]
 
@@ -72,7 +72,7 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
   yidx_mid <- yidx[floor(length(yidx) / 2)]
   y_sort_mid <- y_sort[floor(length(yidx) / 2)]
 
-  delta_min <- (1:length(yidx)) %>%
+  delta_min <- (1:length(yidx)) |>
     map_dbl(function(j) {
       if (near(j, floor(length(yidx) / 2))) {
         0
@@ -97,7 +97,7 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
               mean((f1[1:(length(f1) - abs(delta_i))] - f2[-(1:abs(delta_i))])^2, na.rm = TRUE)
             }
           }
-        }) %>%
+        }) |>
           set_names(delta)
 
         ### Fit parabola
@@ -106,20 +106,20 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
 
           return(NA)
         } else {
-          para_coef <- lm(MSE ~ delta + I(delta^2)) %>%
+          para_coef <- lm(MSE ~ delta + I(delta^2)) |>
             coef()
 
           ### Get delta with minimum mean squared error
-          out <- (-para_coef["delta"] / (2 * para_coef["I(delta^2)"])) %>%
+          out <- (-para_coef["delta"] / (2 * para_coef["I(delta^2)"])) |>
             unname()
 
           ### Consider different a values
           if (para_coef["I(delta^2)"] < 0) {
             if (out >= 0) {
-              out <- (-para_coef["delta"] + sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) %>%
+              out <- (-para_coef["delta"] + sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) |>
                 unname()
             } else {
-              out <- (-para_coef["delta"] - sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) %>%
+              out <- (-para_coef["delta"] - sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) |>
                 unname()
             }
           } else {
@@ -146,7 +146,7 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     })
 
   ### Tuning parameter
-  delta_min_quantile <- delta_min %>%
+  delta_min_quantile <- delta_min |>
     quantile(delta_q_range, na.rm = TRUE)
 
   if (delta_min_quantile[1] > 0) {
@@ -166,14 +166,14 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     delta_min = delta_min,
     ### Shift x by increment in x
     x_shift_delta_value = delta_min * x3p$header.info$incrementX
-  ) %>%
+  ) |>
     filter(between(delta_min, delta_min_quantile[1], delta_min_quantile[2]))
 
-  length_bigger <- which(y_sort_mid <= x_shift_delta_value_df$y) %>%
+  length_bigger <- which(y_sort_mid <= x_shift_delta_value_df$y) |>
     length()
-  length_smaller <- which(y_sort_mid > x_shift_delta_value_df$y) %>%
+  length_smaller <- which(y_sort_mid > x_shift_delta_value_df$y) |>
     length()
-  x_shift_delta_value_df <- x_shift_delta_value_df %>%
+  x_shift_delta_value_df <- x_shift_delta_value_df |>
     filter(
       near(
         c(
@@ -184,11 +184,11 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     )
 
   ### Shift x values
-  x3p_shift_delta_df <- inner_join(x3p_df, x_shift_delta_value_df, by = join_by(y)) %>%
+  x3p_shift_delta_df <- inner_join(x3p_df, x_shift_delta_value_df, by = join_by(y)) |>
     mutate(x_shift_delta = x + x_shift_delta_value)
 
   if (ifplot) {
-    attr(ggplot_attrs, "x3p_before_shift_plot") <- x3p_shift_delta_df %>%
+    attr(ggplot_attrs, "x3p_before_shift_plot") <- x3p_shift_delta_df |>
       ggplot(aes(x = x, y = y, fill = value)) +
       geom_tile() +
       scale_fill_gradient2(midpoint = 0) +
@@ -196,14 +196,14 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
   }
 
   # shift scan horizontally to let it start in 0
-  x3p_shift_delta_df <- x3p_shift_delta_df %>%
-    filter(!is.na(value)) %>%
+  x3p_shift_delta_df <- x3p_shift_delta_df |>
+    filter(!is.na(value)) |>
     mutate(
       x_shift_delta = x_shift_delta - min(x_shift_delta, na.rm = TRUE)
     )
 
   # switch from scale resolution to (approximate) integer resolution
-  x3p_shift_delta_df <- x3p_shift_delta_df %>%
+  x3p_shift_delta_df <- x3p_shift_delta_df |>
     mutate(
       x_shift_delta = x_shift_delta / scale
     )
@@ -211,31 +211,31 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
   approx_range <- seq(0, ceiling(max(x3p_shift_delta_df$x_shift_delta, na.rm = TRUE)))
 
   # approximate on integer resolution
-  x3p_approx_df <- x3p_shift_delta_df %>%
-    group_by(y) %>%
-    nest(.key = "Dat") %>%
-    mutate(Dat = Dat %>% map(.f = function(dat) {
+  x3p_approx_df <- x3p_shift_delta_df |>
+    group_by(y) |>
+    nest(.key = "Dat") |>
+    mutate(Dat = Dat |> map(.f = function(dat) {
       if ((sum(!is.na(dat$x_shift_delta)) < 2) || (sum(!is.na(dat$value)) < 2)) {
         dat$value_approx <- NA
       } # can't do anything
       else {
-        dat <- approx(x = dat$x_shift_delta, y = dat$value, xout = approx_range) %>%
-          as.data.frame() %>%
+        dat <- approx(x = dat$x_shift_delta, y = dat$value, xout = approx_range) |>
+          as.data.frame() |>
           rename(x = x, value_approx = y)
       }
       dat
-    })) %>%
-    unnest(Dat) %>%
+    })) |>
+    unnest(Dat) |>
     select(x, y, value_approx)
 
   # scale back to resolution <scale>
-  x3p_approx_df <- x3p_approx_df %>%
+  x3p_approx_df <- x3p_approx_df |>
     mutate(
       x = x * scale
     )
 
   if (ifplot) {
-    attr(ggplot_attrs, "x3p_after_shift_plot") <- x3p_approx_df %>%
+    attr(ggplot_attrs, "x3p_after_shift_plot") <- x3p_approx_df |>
       ggplot(aes(x = x, y = y, fill = value_approx)) +
       geom_tile() +
       scale_fill_gradient2(midpoint = 0) +
@@ -249,11 +249,11 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     f1 <- x3p$surface.matrix[, yidx_mid]
     f2 <- x3p$surface.matrix[, yidx[j]]
 
-    attr(ggplot_attrs, "fn_align_plot") <- tibble(f1, f2) %>%
-      na.trim() %>%
-      mutate(x = 1:n()) %>%
-      pivot_longer(f1:f2, names_to = "row", names_prefix = "f") %>%
-      mutate(row = ifelse(row == "1", paste0(yidx_mid, " (ref)"), yidx[j])) %>%
+    attr(ggplot_attrs, "fn_align_plot") <- tibble(f1, f2) |>
+      na.trim() |>
+      mutate(x = 1:n()) |>
+      pivot_longer(f1:f2, names_to = "row", names_prefix = "f") |>
+      mutate(row = ifelse(row == "1", paste0(yidx_mid, " (ref)"), yidx[j])) |>
       ggplot(aes(x = x, y = value, color = row)) +
       geom_line() +
       xlab("x (px)") +
@@ -277,7 +277,7 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
           mean((f1[1:(length(f1) - abs(delta_i))] - f2[-(1:abs(delta_i))])^2, na.rm = TRUE)
         }
       }
-    }) %>%
+    }) |>
       set_names(delta)
 
     ### Fit parabola
@@ -286,20 +286,20 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
 
       return(NA)
     } else {
-      para_coef <- lm(MSE ~ delta + I(delta^2)) %>%
+      para_coef <- lm(MSE ~ delta + I(delta^2)) |>
         coef()
 
       ### Get delta with minimum mean squared error
-      out <- (-para_coef["delta"] / (2 * para_coef["I(delta^2)"])) %>%
+      out <- (-para_coef["delta"] / (2 * para_coef["I(delta^2)"])) |>
         unname()
 
       ### Consider different a values
       if (para_coef["I(delta^2)"] < 0) {
         if (out >= 0) {
-          out <- (-para_coef["delta"] + sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) %>%
+          out <- (-para_coef["delta"] + sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) |>
             unname()
         } else {
-          out <- (-para_coef["delta"] - sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) %>%
+          out <- (-para_coef["delta"] - sqrt((para_coef["delta"])^2 - 4 * para_coef["I(delta^2)"] * para_coef["(Intercept)"])) / (2 * para_coef["I(delta^2)"]) |>
             unname()
         }
       } else {
@@ -323,7 +323,7 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     }
     out
 
-    attr(ggplot_attrs, "MSE_plot") <- tibble(delta = delta, MSE = MSE) %>%
+    attr(ggplot_attrs, "MSE_plot") <- tibble(delta = delta, MSE = MSE) |>
       ggplot(aes(x = delta, y = MSE)) +
       geom_point() +
       geom_smooth(method = "lm", formula = y ~ x + I(x^2)) +
@@ -334,8 +334,8 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
       ylab(expression(paste("MSE (", mu, "m"^2, ")")))
   }
 
-  x3p_approx <- x3p_approx_df %>%
-    df_to_x3p(var = "value_approx") %>%
+  x3p_approx <- x3p_approx_df |>
+    df_to_x3p(var = "value_approx") |>
     x3p_bin_stripes(
       direction = "vertical",
       colors = c("#b12819", "#ffffff", "#134D6B"),
@@ -343,10 +343,10 @@ x3p_shift <- function(x3p, ifplot = FALSE, delta = -5:5,
     )
 
   if (ifplot) {
-    x3p %>%
+    x3p |>
       x3p_image_autosize(ifhtml = TRUE)
 
-    x3p_approx %>%
+    x3p_approx |>
       x3p_image_autosize(ifhtml = TRUE)
   }
 

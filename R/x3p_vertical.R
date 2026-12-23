@@ -47,7 +47,7 @@ x3p_vertical <- function(x3p, freqs = c(0, 0.3, 0.7, 1),
     loess_span > 0
   )
 
-  x3p_bin <- x3p %>%
+  x3p_bin <- x3p |>
     x3p_bin_stripes(
       direction = "vertical",
       colors = c("#b12819", "#ffffff", "#134D6B"),

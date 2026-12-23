@@ -54,22 +54,22 @@ df_ccsig <- function(sig_df, span1 = 400, span2 = 40,
 
   raw_sig_df <- sig_df
 
-  dsmall <- sig_df %>%
-    select(x, value = sig) %>%
+  dsmall <- sig_df |>
+    select(x, value = sig) |>
     mutate(y = 1)
   N <- nrow(dsmall)
 
   resolution <- diff(sort(dsmall$x))[1]
   anchors <- data.frame(x = range(dsmall$x) + resolution * c(-1, 1), value = 0, y = 1)
-  dsmall <- dsmall %>% rbind(anchors)
+  dsmall <- dsmall |> rbind(anchors)
 
   sigs <- cc_get_signature(dsmall, span1 = span1, span2 = span2)
-  sigs <- sigs %>%
-    slice_head(n = N) %>%
+  sigs <- sigs |>
+    slice_head(n = N) |>
     arrange(x)
 
   while (outlier_cycles > 0) {
-    sigs <- sigs %>% mutate(
+    sigs <- sigs |> mutate(
       range_x = cut(x,
         breaks = quantile(x, breaks_q),
         include.lowest = TRUE, labels = c("left1", "left2", "middle", "right2", "right1")
@@ -84,20 +84,20 @@ df_ccsig <- function(sig_df, span1 = 400, span2 = 40,
     if (right$p.value < 0.01) sigs$sig[sigs$range_x == "right1"] <- NA
 
     sig_df$sig <- sigs$sig
-    sig_df <- sig_df %>%
+    sig_df <- sig_df |>
       filter(!is.na(sig))
-    sigs <- sigs %>%
+    sigs <- sigs |>
       filter(!is.na(sig))
 
     outlier_cycles <- outlier_cycles - 1
   }
 
   if (ifplot) {
-    sig_plot_df <- full_join(sig_df, raw_sig_df, by = "x") %>%
-      rename(smoothed = sig.x, raw = sig.y) %>%
+    sig_plot_df <- full_join(sig_df, raw_sig_df, by = "x") |>
+      rename(smoothed = sig.x, raw = sig.y) |>
       pivot_longer(smoothed:raw, names_to = "signal", values_to = "value")
 
-    attr(sig_df, "sig_df_plot") <- sig_plot_df %>%
+    attr(sig_df, "sig_df_plot") <- sig_plot_df |>
       ggplot(aes(x = x, y = value, color = signal)) +
       geom_line() +
       scale_colour_brewer(palette = "Paired") +

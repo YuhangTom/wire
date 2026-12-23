@@ -1,7 +1,7 @@
-# --------------------------------------------
-# CITATION file created with {cffr} R package
+# ------------------------------------------------
+# CITATION.cff file created with {cffr} R package
 # See also: https://docs.ropensci.org/cffr/
-# --------------------------------------------
+# ------------------------------------------------
  
 cff-version: 1.2.0
 message: 'To cite package "wire" in publications use:'
@@ -44,8 +44,7 @@ contact:
   orcid: https://orcid.org/0000-0002-3600-9889
 references:
 - type: software
-  title: sf
-  abstract: 'sf: Simple Features for R'
+  title: 'sf: Simple Features for R'
   notes: Suggests
   url: https://r-spatial.github.io/sf/
   repository: https://CRAN.R-project.org/package=sf
@@ -54,25 +53,10 @@ references:
     given-names: Edzer
     email: edzer.pebesma@uni-muenster.de
     orcid: https://orcid.org/0000-0001-8049-7069
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.sf
 - type: software
-  title: spelling
-  abstract: 'spelling: Tools for Spell Checking in R'
-  notes: Suggests
-  url: https://ropensci.r-universe.dev/spelling
-  repository: https://CRAN.R-project.org/package=spelling
-  authors:
-  - family-names: Ooms
-    given-names: Jeroen
-    email: jeroen@berkeley.edu
-    orcid: https://orcid.org/0000-0002-4035-0289
-  - family-names: Hester
-    given-names: Jim
-    email: james.hester@rstudio.com
-  year: '2024'
-- type: software
-  title: testthat
-  abstract: 'testthat: Unit Testing for R'
+  title: 'testthat: Unit Testing for R'
   notes: Suggests
   url: https://testthat.r-lib.org
   repository: https://CRAN.R-project.org/package=testthat
@@ -80,11 +64,11 @@ references:
   - family-names: Wickham
     given-names: Hadley
     email: hadley@posit.co
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.testthat
   version: '>= 3.0.0'
 - type: software
-  title: withr
-  abstract: 'withr: Run Code ''With'' Temporarily Modified Global State'
+  title: 'withr: Run Code ''With'' Temporarily Modified Global State'
   notes: Suggests
   url: https://withr.r-lib.org
   repository: https://CRAN.R-project.org/package=withr
@@ -105,10 +89,10 @@ references:
     email: hadley@posit.co
   - family-names: Chang
     given-names: Winston
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.withr
 - type: software
-  title: raster
-  abstract: 'raster: Geographic Data Analysis and Modeling'
+  title: 'raster: Geographic Data Analysis and Modeling'
   notes: Imports
   url: https://rspatial.org/raster
   repository: https://CRAN.R-project.org/package=raster
@@ -117,10 +101,10 @@ references:
     given-names: Robert J.
     email: r.hijmans@gmail.com
     orcid: https://orcid.org/0000-0001-5872-2872
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.raster
 - type: software
-  title: dplyr
-  abstract: 'dplyr: A Grammar of Data Manipulation'
+  title: 'dplyr: A Grammar of Data Manipulation'
   notes: Imports
   url: https://dplyr.tidyverse.org
   repository: https://CRAN.R-project.org/package=dplyr
@@ -141,20 +125,22 @@ references:
     given-names: Davis
     email: davis@posit.co
     orcid: https://orcid.org/0000-0003-4777-038X
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.dplyr
 - type: software
-  title: stats
-  abstract: 'R: A Language and Environment for Statistical Computing'
+  title: 'R: A Language and Environment for Statistical Computing'
   notes: Imports
   authors:
   - name: R Core Team
+    website: https://ror.org/02zz1nj61
   institution:
     name: R Foundation for Statistical Computing
+    website: https://ror.org/05qewa988
     address: Vienna, Austria
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/R.manuals
 - type: software
-  title: tidyr
-  abstract: 'tidyr: Tidy Messy Data'
+  title: 'tidyr: Tidy Messy Data'
   notes: Imports
   url: https://tidyr.tidyverse.org
   repository: https://CRAN.R-project.org/package=tidyr
@@ -167,37 +153,37 @@ references:
     email: davis@posit.co
   - family-names: Girlich
     given-names: Maximilian
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.tidyr
 - type: software
-  title: purrr
-  abstract: 'purrr: Functional Programming Tools'
+  title: 'purrr: Functional Programming Tools'
   notes: Imports
   url: https://purrr.tidyverse.org/
   repository: https://CRAN.R-project.org/package=purrr
   authors:
   - family-names: Wickham
     given-names: Hadley
-    email: hadley@rstudio.com
+    email: hadley@posit.co
     orcid: https://orcid.org/0000-0003-4757-117X
   - family-names: Henry
     given-names: Lionel
-    email: lionel@rstudio.com
-  year: '2024'
+    email: lionel@posit.co
+  year: '2026'
+  doi: 10.32614/CRAN.package.purrr
 - type: software
-  title: magick
-  abstract: 'magick: Advanced Graphics and Image-Processing in R'
+  title: 'magick: Advanced Graphics and Image-Processing in R'
   notes: Imports
   url: https://docs.ropensci.org/magick/
   repository: https://CRAN.R-project.org/package=magick
   authors:
   - family-names: Ooms
     given-names: Jeroen
-    email: jeroen@berkeley.edu
+    email: jeroenooms@gmail.com
     orcid: https://orcid.org/0000-0002-4035-0289
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.magick
 - type: software
-  title: stringr
-  abstract: 'stringr: Simple, Consistent Wrappers for Common String Operations'
+  title: 'stringr: Simple, Consistent Wrappers for Common String Operations'
   notes: Imports
   url: https://stringr.tidyverse.org
   repository: https://CRAN.R-project.org/package=stringr
@@ -205,20 +191,20 @@ references:
   - family-names: Wickham
     given-names: Hadley
     email: hadley@posit.co
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.stringr
 - type: software
-  title: assertthat
-  abstract: 'assertthat: Easy Pre and Post Assertions'
+  title: 'assertthat: Easy Pre and Post Assertions'
   notes: Imports
   repository: https://CRAN.R-project.org/package=assertthat
   authors:
   - family-names: Wickham
     given-names: Hadley
     email: hadley@rstudio.com
-  year: '2024'
+  year: '2019'
+  doi: 10.32614/CRAN.package.assertthat
 - type: software
-  title: ggplot2
-  abstract: 'ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics'
+  title: 'ggplot2: Create Elegant Data Visualisations Using the Grammar of Graphics'
   notes: Imports
   url: https://ggplot2.tidyverse.org
   repository: https://CRAN.R-project.org/package=ggplot2
@@ -254,10 +240,10 @@ references:
     given-names: Teun
     name-particle: van den
     orcid: https://orcid.org/0000-0002-9335-7468
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.ggplot2
 - type: software
-  title: imager
-  abstract: 'imager: Image Processing Library Based on ''CImg'''
+  title: 'imager: Image Processing Library Based on ''CImg'''
   notes: Imports
   url: https://asgr.github.io/imager/
   repository: https://CRAN.R-project.org/package=imager
@@ -265,10 +251,10 @@ references:
   - family-names: Barthelme
     given-names: Simon
     email: simon.barthelme@gipsa-lab.fr
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.imager
 - type: software
-  title: rgl
-  abstract: 'rgl: 3D Visualization Using OpenGL'
+  title: 'rgl: 3D Visualization Using OpenGL'
   notes: Imports
   url: https://dmurdoch.github.io/rgl/
   repository: https://CRAN.R-project.org/package=rgl
@@ -279,10 +265,10 @@ references:
   - family-names: Adler
     given-names: Daniel
     email: dadler@dyncall.org
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.rgl
 - type: software
-  title: htmltools
-  abstract: 'htmltools: Tools for HTML'
+  title: 'htmltools: Tools for HTML'
   notes: Imports
   url: https://rstudio.github.io/htmltools/
   repository: https://CRAN.R-project.org/package=htmltools
@@ -307,24 +293,10 @@ references:
     email: yihui@posit.co
   - family-names: Allen
     given-names: Jeff
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.htmltools
 - type: software
-  title: magrittr
-  abstract: 'magrittr: A Forward-Pipe Operator for R'
-  notes: Imports
-  url: https://magrittr.tidyverse.org
-  repository: https://CRAN.R-project.org/package=magrittr
-  authors:
-  - family-names: Bache
-    given-names: Stefan Milton
-    email: stefan@stefanbache.dk
-  - family-names: Wickham
-    given-names: Hadley
-    email: hadley@rstudio.com
-  year: '2024'
-- type: software
-  title: bulletxtrctr
-  abstract: 'bulletxtrctr: Automatic Matching of Bullet Striae'
+  title: 'bulletxtrctr: Automatic Matching of Bullet Striae'
   notes: Imports
   url: https://heike.github.io/bulletxtrctr/
   authors:
@@ -342,11 +314,10 @@ references:
   - family-names: Krishnan
     given-names: Ganesh
     email: ganeshk@iastate.edu
-  year: '2024'
+  year: '2022'
   version: '>= 0.2.0.9000'
 - type: software
-  title: x3ptools
-  abstract: 'x3ptools: Tools for Working with 3D Surface Measurements'
+  title: 'x3ptools: Tools for Working with 3D Surface Measurements'
   notes: Imports
   url: https://heike.github.io/x3ptools/
   repository: https://CRAN.R-project.org/package=x3ptools
@@ -371,9 +342,9 @@ references:
     email: eric@oaiti.org
     orcid: https://orcid.org/0000-0002-4277-3146
   year: '2024'
+  doi: 10.32614/CRAN.package.x3ptools
 - type: software
-  title: concaveman
-  abstract: 'concaveman: A Very Fast 2D Concave Hull Algorithm'
+  title: 'concaveman: A Very Fast 2D Concave Hull Algorithm'
   notes: Imports
   url: https://joelgombin.github.io/concaveman/
   repository: https://CRAN.R-project.org/package=concaveman
@@ -385,10 +356,10 @@ references:
     given-names: Ramnath
   - family-names: Agafonkin
     given-names: Vladimir
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.concaveman
 - type: software
-  title: Cairo
-  abstract: 'Cairo: R Graphics Device using Cairo Graphics Library for Creating High-Quality
+  title: 'Cairo: R Graphics Device using Cairo Graphics Library for Creating High-Quality
     Bitmap (PNG, JPEG, TIFF), Vector (PDF, SVG, PostScript) and Display (X11 and Win32)
     Output'
   notes: Imports
@@ -398,44 +369,26 @@ references:
   - family-names: Urbanek
     given-names: Simon
     email: Simon.Urbanek@r-project.org
+    orcid: https://orcid.org/0000-0003-2297-1732
   - family-names: Horner
     given-names: Jeffrey
     email: jeff.horner@vanderbilt.edu
-  year: '2024'
+  year: '2025'
+  doi: 10.32614/CRAN.package.Cairo
 - type: software
-  title: png
-  abstract: 'png: Read and write PNG images'
+  title: 'png: Read and write PNG images'
   notes: Imports
-  url: http://www.rforge.net/png/
+  url: https://www.rforge.net/png/
   repository: https://CRAN.R-project.org/package=png
   authors:
   - family-names: Urbanek
     given-names: Simon
     email: Simon.Urbanek@r-project.org
-  year: '2024'
+    orcid: https://orcid.org/0000-0003-2297-1732
+  year: '2026'
+  doi: 10.32614/CRAN.package.png
 - type: software
-  title: grDevices
-  abstract: 'R: A Language and Environment for Statistical Computing'
-  notes: Imports
-  authors:
-  - name: R Core Team
-  institution:
-    name: R Foundation for Statistical Computing
-    address: Vienna, Austria
-  year: '2024'
-- type: software
-  title: graphics
-  abstract: 'R: A Language and Environment for Statistical Computing'
-  notes: Imports
-  authors:
-  - name: R Core Team
-  institution:
-    name: R Foundation for Statistical Computing
-    address: Vienna, Austria
-  year: '2024'
-- type: software
-  title: readr
-  abstract: 'readr: Read Rectangular Text Data'
+  title: 'readr: Read Rectangular Text Data'
   notes: Imports
   url: https://readr.tidyverse.org
   repository: https://CRAN.R-project.org/package=readr
@@ -449,13 +402,13 @@ references:
     given-names: Jennifer
     email: jenny@posit.co
     orcid: https://orcid.org/0000-0002-6983-2759
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.readr
 - type: software
-  title: zoo
-  abstract: 'zoo: S3 Infrastructure for Regular and Irregular Time Series (Z''s Ordered
+  title: 'zoo: S3 Infrastructure for Regular and Irregular Time Series (Z''s Ordered
     Observations)'
   notes: Imports
-  url: https://zoo.R-Forge.R-project.org/
+  url: https://zeileis.codeberg.page/zoo/
   repository: https://CRAN.R-project.org/package=zoo
   authors:
   - family-names: Zeileis
@@ -468,26 +421,30 @@ references:
   - family-names: Ryan
     given-names: Jeffrey A.
     email: jeff.a.ryan@gmail.com
-  year: '2024'
+  year: '2026'
+  doi: 10.32614/CRAN.package.zoo
 - type: software
-  title: RColorBrewer
-  abstract: 'RColorBrewer: ColorBrewer Palettes'
+  title: 'RColorBrewer: ColorBrewer Palettes'
   notes: Imports
   repository: https://CRAN.R-project.org/package=RColorBrewer
   authors:
   - family-names: Neuwirth
     given-names: Erich
     email: erich.neuwirth@univie.ac.at
-  year: '2024'
+  year: '2022'
+  doi: 10.32614/CRAN.package.RColorBrewer
 - type: software
   title: 'R: A Language and Environment for Statistical Computing'
   notes: Depends
   url: https://www.R-project.org/
   authors:
   - name: R Core Team
+    website: https://ror.org/02zz1nj61
   institution:
     name: R Foundation for Statistical Computing
+    website: https://ror.org/05qewa988
     address: Vienna, Austria
-  year: '2024'
-  version: '>= 2.10'
+  year: '2026'
+  doi: 10.32614/R.manuals
+  version: '>= 4.1.0'
 

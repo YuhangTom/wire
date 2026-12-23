@@ -31,26 +31,23 @@ df_rmtrend_x3p <- function(insidepoly_df) {
     value <-
     x <-
     y <-
-    . <-
     NULL
 
-  x3p_inner_nomiss_df <- insidepoly_df %>%
+  x3p_inner_nomiss_df <- insidepoly_df |>
     filter(n_neighbor_val_miss == 0)
 
   ### Remove trend
   x3p_inner_nomiss_lm <- lm(value ~ x + y + I(x^2) + I(y^2) + x:y, data = x3p_inner_nomiss_df)
-  x3p_inner_nomiss_res_df <- x3p_inner_nomiss_df %>%
-    mutate(value = value - predict(x3p_inner_nomiss_lm, select(., x, y)))
+  x3p_inner_nomiss_res_df <- x3p_inner_nomiss_df |>
+    mutate(value = value - predict(x3p_inner_nomiss_lm, select(x3p_inner_nomiss_df, x, y)))
 
   ### Convert df to x3p
-  x3p_inner_nomiss_res <- x3p_inner_nomiss_res_df %>%
-    left_join(insidepoly_df[, c("x", "y")], ., by = join_by(x, y)) %>%
+  x3p_inner_nomiss_res <- insidepoly_df[, c("x", "y")] |>
+    left_join(x3p_inner_nomiss_res_df, by = join_by(x, y)) |>
     df_to_x3p()
 
   ### Change mask
-  x3p_insidepoly_mask <- insidepoly_df %>%
-   df_to_x3p() %>%
-    .$mask
+  x3p_insidepoly_mask <- df_to_x3p(insidepoly_df)$mask
   x3p_inner_nomiss_res <- x3p_add_mask(x3p_inner_nomiss_res, mask = x3p_insidepoly_mask)
 
   return(x3p_inner_nomiss_res)

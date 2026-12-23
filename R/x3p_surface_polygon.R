@@ -18,7 +18,7 @@
 #' @examples
 #' if (interactive()) {
 #'   x3p <- x3p_subsamples[[1]]
-#'   x3p <- x3p %>% x3p_surface_polygon(sample=1)
+#'   x3p <- x3p |> x3p_surface_polygon(sample=1)
 #'   x3p_image(x3p, size = dim(x3p$surface.matrix), zoom=.6)
 #' }
 #'
@@ -30,13 +30,13 @@ x3p_surface_polygon <- function(x3p, colour = "red", sample = 10, center = NULL,
     is.number(concavity), concavity > 0
   )
 
-  boundary <- x3p %>% x3p_boundary_points(sample = sample)
+  boundary <- x3p |> x3p_boundary_points(sample = sample)
   polygon_inside <- inside_polygon(boundary$x, boundary$y,
     concavity = concavity,
     center = center
   )
   dims <- dim(x3p$surface.matrix)
-  resolution <- x3p %>% x3p_get_scale()
+  resolution <- x3p |> x3p_get_scale()
 
   mask_png <- tempfile(fileext = ".png")
 
@@ -45,7 +45,7 @@ x3p_surface_polygon <- function(x3p, colour = "red", sample = 10, center = NULL,
   plot.default(x = c(1, dims[1]) * resolution, y = c(1, dims[2]) * resolution, type = "n", frame.plot = FALSE, axes = FALSE)
   polygon(rbind(polygon_inside[, c("x", "y")], polygon_inside[1, c("x", "y")]), col = colour, border = FALSE)
   dev.off()
-  mask <- png::readPNG(mask_png)
+  mask <- readPNG(mask_png)
 
   # this replaces any existing mask
 

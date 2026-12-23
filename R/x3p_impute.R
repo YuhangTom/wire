@@ -15,7 +15,6 @@
 #' @importFrom raster raster focal as.data.frame as.matrix
 #' @importFrom purrr map
 #' @importFrom magick image_read image_join image_animate image_write
-#' @importFrom stringr str_detect
 #' @importFrom assertthat assert_that is.flag not_empty is.string
 #' @importFrom stringr str_remove
 #' @export
@@ -74,30 +73,29 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
     x_plot <-
     y_plot <-
     value <-
-    . <-
     NULL
 
   ggplot_attrs <- NA
 
   ### Convert x3p to raster
-  x3p_inner_nomiss_res_raster <- x3p$surface.matrix %>%
+  x3p_inner_nomiss_res_raster <- x3p$surface.matrix |>
     raster(
       ymx = x3p$header.info$sizeX - 1,
       xmx = x3p$header.info$sizeY - 1
     )
 
-  resolution <- x3p %>%
+  resolution <- x3p |>
     x3p_get_scale()
 
   if (ifplot) {
-    attr(ggplot_attrs, "x3p_impute_0_plot") <- x3p_inner_nomiss_res_raster %>%
-      as.data.frame(xy = TRUE) %>%
-      as_tibble() %>%
+    attr(ggplot_attrs, "x3p_impute_0_plot") <- x3p_inner_nomiss_res_raster |>
+      as.data.frame(xy = TRUE) |>
+      as_tibble() |>
       mutate(
         x_plot = (-y + max(y)) * resolution,
         y_plot = (-x + max(x)) * resolution
-      ) %>%
-      rename(value = layer) %>%
+      ) |>
+      rename(value = layer) |>
       ggplot(aes(x = x_plot, y = y_plot, fill = value)) +
       geom_tile() +
       scale_fill_gradient2(midpoint = 0) +
@@ -138,20 +136,20 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
   #     }, w = matrix(1, nrow = 3, ncol = 3), na.rm = TRUE, NAonly = TRUE)
   # p4 <- proc.time()
 
-  # x3p_inner_nomiss_res_focal_raster %>% as.data.frame(xy=TRUE) %>% ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
-  #  x3p_inner_nomiss_res_focal_raster %>% as.data.frame(xy=TRUE) %>% ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
+  # x3p_inner_nomiss_res_focal_raster |> as.data.frame(xy=TRUE) |> ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
+  #  x3p_inner_nomiss_res_focal_raster |> as.data.frame(xy=TRUE) |> ggplot(aes(x=x, y=y, fill=layer)) + geom_tile()
 
 
 
   if (ifplot) {
-    attr(ggplot_attrs, "x3p_impute_1_plot") <- x3p_inner_nomiss_res_focal_raster %>%
-      as.data.frame(xy = TRUE) %>%
-      as_tibble() %>%
+    attr(ggplot_attrs, "x3p_impute_1_plot") <- x3p_inner_nomiss_res_focal_raster |>
+      as.data.frame(xy = TRUE) |>
+      as_tibble() |>
       mutate(
         x_plot = (-y + max(y)) * resolution,
         y_plot = (-x + max(x)) * resolution
-      ) %>%
-      rename(value = layer) %>%
+      ) |>
+      rename(value = layer) |>
       ggplot(aes(x = x_plot, y = y_plot, fill = value)) +
       geom_tile() +
       scale_fill_gradient2(midpoint = 0) +
@@ -174,11 +172,11 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
   nimp <- 1
 
   ### For saving result
-  x3p_inner_focal_impute <- x3p %>%
+  x3p_inner_focal_impute <- x3p |>
     x3p_delete_mask()
-  mask_col <- table(x3p$mask) %>%
-    .[names(.) != "#FFFFFF"] %>%
-    which.max() %>%
+  mask_counts <- table(x3p$mask)
+  mask_col <- mask_counts[names(mask_counts) != "#FFFFFF"] |>
+    which.max() |>
     names()
   in_mask <- t(x3p$mask == mask_col)
 
@@ -205,14 +203,14 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
     nimp <- nimp + 1
 
     if (ifplot) {
-      attr(ggplot_attrs, "x3p_impute_n_plot") <- x3p_inner_nomiss_res_focal_raster %>%
-        as.data.frame(xy = TRUE) %>%
-        as_tibble() %>%
+      attr(ggplot_attrs, "x3p_impute_n_plot") <- x3p_inner_nomiss_res_focal_raster |>
+        as.data.frame(xy = TRUE) |>
+        as_tibble() |>
         mutate(
           x_plot = (-y + max(y)) * resolution,
           y_plot = (-x + max(x)) * resolution
-        ) %>%
-        rename(value = layer) %>%
+        ) |>
+        rename(value = layer) |>
         ggplot(aes(x = x_plot, y = y_plot, fill = value)) +
         geom_tile() +
         scale_fill_gradient2(midpoint = 0) +
@@ -231,18 +229,18 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
 
     ### Check condition
     if (ifout) {
-      if (table(is.na(x3p_inner_nomiss_res_focal_raster[]))["TRUE"] %>%
+      if (table(is.na(x3p_inner_nomiss_res_focal_raster[]))["TRUE"] |>
         near(nNA)
       ) {
         do <- FALSE
       }
     } else {
-      x3p_inner_focal_impute$surface.matrix <- x3p_inner_nomiss_res_focal_raster %>%
+      x3p_inner_focal_impute$surface.matrix <- x3p_inner_nomiss_res_focal_raster |>
         as.matrix()
 
-      if (x3p_inner_focal_impute$surface.matrix[in_mask] %>%
-        is.na() %>%
-        sum() %>%
+      if (x3p_inner_focal_impute$surface.matrix[in_mask] |>
+        is.na() |>
+        sum() |>
         near(0)
       ) {
         do <- FALSE
@@ -252,10 +250,10 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
 
   if (ifsave) {
     ### List file names and read in
-    x3p_inner_nomiss_res_focal_impute_gif <- paste0(dir_name, "/gif_p", c(rep(0, 4), 0:nimp, rep(nimp, 9)), ".png") %>%
-      map(image_read) %>%
+    x3p_inner_nomiss_res_focal_impute_gif <- paste0(dir_name, "/gif_p", c(rep(0, 4), 0:nimp, rep(nimp, 9)), ".png") |>
+      map(image_read) |>
       ### Join the images together
-      image_join() %>%
+      image_join() |>
       ### Generate gif with default FPS
       image_animate()
 
@@ -265,22 +263,18 @@ x3p_impute <- function(x3p, ifout = FALSE, ifsave = FALSE, dir_name = NULL, gif_
       path = paste0(dir_name, "/", gif_name)
     )
 
-    list.files(
-      path = dir_name,
-      full.names = TRUE
-    ) %>%
-      .[str_detect(., pattern = "gif_p[:digit:]+.png")] %>%
-      file.remove() %>%
+    file.path(dir_name, paste0("gif_p", 0:nimp, ".png")) |>
+      file.remove() |>
       invisible()
   }
 
-  x3p_inner_focal_impute$surface.matrix <- x3p_inner_nomiss_res_focal_raster %>%
+  x3p_inner_focal_impute$surface.matrix <- x3p_inner_nomiss_res_focal_raster |>
     as.matrix()
 
   x3p_inner_focal_impute <- x3p_add_mask(x3p_inner_focal_impute, x3p$mask)
 
-  x3p_inner_impute <- x3p_inner_focal_impute %>%
-    x3p_extract(mask_vals = mask_col) %>%
+  x3p_inner_impute <- x3p_inner_focal_impute |>
+    x3p_extract(mask_vals = mask_col) |>
     x3p_delete_mask()
 
   attributes(x3p_inner_impute) <- c(attributes(x3p_inner_impute), attributes(ggplot_attrs))

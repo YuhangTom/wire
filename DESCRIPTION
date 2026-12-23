@@ -31,7 +31,6 @@ Imports:
     imager,
     rgl,
     htmltools,
-    magrittr,
     bulletxtrctr (>= 0.2.0.9000),
     x3ptools,
     concaveman,
@@ -45,7 +44,7 @@ Imports:
 Remotes: 
     heike/bulletxtrctr
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)
 LazyData: true
 BugReports: https://github.com/YuhangTom/wire/issues
 Config/testthat/edition: 3
