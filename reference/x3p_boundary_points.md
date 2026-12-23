@@ -34,8 +34,7 @@ x3p <- x3p_subsamples[[1]]
 bounds <- x3p_boundary_points(x3p, 2)
 
 library(ggplot2)
-library(dplyr)
-bounds %>%
+bounds |>
   ggplot(aes(x = x, y = y)) +
   geom_point() +
   theme_bw()

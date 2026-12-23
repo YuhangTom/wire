@@ -51,7 +51,7 @@ An `x3p` object with an added polygon mask.
 ``` r
 if (interactive()) {
   x3p <- x3p_subsamples[[1]]
-  x3p <- x3p %>% x3p_surface_polygon(sample=1)
+  x3p <- x3p |> x3p_surface_polygon(sample=1)
   x3p_image(x3p, size = dim(x3p$surface.matrix), zoom=.6)
 }
 ```

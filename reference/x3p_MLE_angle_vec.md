@@ -54,7 +54,7 @@ x3p_inner_impute <- x3p_impute(x3p_inner_nomiss_res,
   ifout = FALSE, ifsave = FALSE, dir_name = NULL, ifplot = FALSE
 )
 
-x3p_bin <- x3p_inner_impute %>%
+x3p_bin <- x3p_inner_impute |>
   x3ptools::x3p_bin_stripes(
     direction = "vertical",
     colors = c("#b12819", "#ffffff", "#134D6B"),
